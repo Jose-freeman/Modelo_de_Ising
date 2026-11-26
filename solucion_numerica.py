@@ -64,7 +64,30 @@ def main():
     for i in range(time):
         psi = RK4(H, psi, tamaño_paso)
 
+     print("psi y norma con g = 1.0")
     print(psi)
     print(np.linalg.norm(psi))
+
+
+    g = 0.5
+    H = calculo_Hamiltoniano(N,J,g)
+
+    for i in range(time):
+        psi = RK4(H, psi, tamaño_paso)
+
+    print("psi y norma con g = 0.5")
+    print(psi, )
+    print(np.linalg.norm(psi))
+
+    g = 1.5
+    H = calculo_Hamiltoniano(N,J,g)
+
+    for i in range(time):
+        psi = RK4(H, psi, tamaño_paso)
+
+    print("psi y norma con g = 1.5")
+    print(psi)
+    print(np.linalg.norm(psi))
+
 
 main()

@@ -27,8 +27,7 @@ Matriz &Matriz::operator=(const Matriz &obj) {
     return *this;
 }
 
-Matriz::~Matriz() {
-}
+Matriz::~Matriz() {}
 
 complex &Matriz::operator()(size_t i, size_t j) {
     return datos[i * cols + j];
@@ -104,7 +103,8 @@ Matriz Matriz::kron(const Matriz &obj) const {
     return res;
 }
 
-std::vector<complex> sumarVectores(const std::vector<complex> &a, const std::vector<complex> &b) {
+// --- Operadores sobrecargados para vectores ---
+std::vector<complex> operator+(const std::vector<complex> &a, const std::vector<complex> &b) {
     std::vector<complex> res(a.size());
     for (size_t i = 0; i < a.size(); ++i) {
         res[i] = a[i] + b[i];
@@ -112,7 +112,7 @@ std::vector<complex> sumarVectores(const std::vector<complex> &a, const std::vec
     return res;
 }
 
-std::vector<complex> multiplicarEscalarVector(const complex &esc, const std::vector<complex> &v) {
+std::vector<complex> operator*(const complex &esc, const std::vector<complex> &v) {
     std::vector<complex> res(v.size());
     for (size_t i = 0; i < v.size(); ++i) {
         res[i] = v[i] * esc;
@@ -120,7 +120,7 @@ std::vector<complex> multiplicarEscalarVector(const complex &esc, const std::vec
     return res;
 }
 
-std::vector<complex> multiplicarRealVector(double esc, const std::vector<complex> &v) {
+std::vector<complex> operator*(double esc, const std::vector<complex> &v) {
     std::vector<complex> res(v.size());
     for (size_t i = 0; i < v.size(); ++i) {
         res[i] = v[i] * esc;
@@ -128,13 +128,13 @@ std::vector<complex> multiplicarRealVector(double esc, const std::vector<complex
     return res;
 }
 
-complex productoInterno(const std::vector<complex> &psi, const std::vector<complex> &phi) {
-    complex suma(0.0, 0.0);
+double normaVec(const std::vector<complex> &psi) {
+    double suma = 0.0;
     for (size_t i = 0; i < psi.size(); ++i) {
-        complex psi_conj = psi[i];
-        psi_conj.conj();
-        suma = suma + (psi_conj * phi[i]);
+        double r = psi[i].getReal();
+        double im = psi[i].getImag();
+        suma += (r * r + im * im);
     }
-    return suma;
+    return std::sqrt(suma);
 }
 

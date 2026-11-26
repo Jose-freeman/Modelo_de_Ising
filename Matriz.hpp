@@ -31,10 +31,11 @@ class Matriz {
     Matriz kron(const Matriz &obj) const;
 };
 
-std::vector<complex> sumarVectores(const std::vector<complex> &a, const std::vector<complex> &b);
-std::vector<complex> multiplicarEscalarVector(const complex &esc, const std::vector<complex> &v);
-std::vector<complex> multiplicarRealVector(double esc, const std::vector<complex> &v);
-complex productoInterno(const std::vector<complex> &psi, const std::vector<complex> &phi);
+// Operadores sobrecargados para vectores |psi>
+std::vector<complex> operator+(const std::vector<complex> &a, const std::vector<complex> &b);
+std::vector<complex> operator*(const complex &esc, const std::vector<complex> &v);
+std::vector<complex> operator*(double esc, const std::vector<complex> &v);
+double normaVec(const std::vector<complex> &psi);
 
 #endif
 
