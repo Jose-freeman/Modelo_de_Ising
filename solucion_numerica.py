@@ -14,7 +14,7 @@ def calculo_Hamiltoniano(N, J, g):
     Z = np.array([[1, 0], [0, -1]])
 
     Hamilton_z = np.zeros((2**N, 2**N), dtype=complex)
-    for i in range(N):
+    for i in range(N-1):
         for j in range(N):
 
             if i == 0 and j == 0:
@@ -48,4 +48,23 @@ def calculo_Hamiltoniano(N, J, g):
     H -= J * Hamilton_z + g * Hamilton_x
     return H
 
+def main():
+    J = 1.0
+    g = 1.0
+    N = 5
+    time = 100
+    tamaño_paso = 0.1
+    posisicion_1_en_psi = 0
 
+    psi = np.zeros(2**N, dtype=complex)
+    psi[posisicion_1_en_psi] = 1
+
+    H = calculo_Hamiltoniano(N,J,g)
+
+    for i in range(time):
+        psi = RK4(H, psi, tamaño_paso)
+
+    print(psi)
+    print(np.linalg.norm(psi))
+
+main()
