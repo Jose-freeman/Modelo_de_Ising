@@ -1,0 +1,7 @@
+site_name: Herramientas para Modelo de Ising Cuántico
+
+theme:
+  name: "material"
+
+nav:
+  - 
