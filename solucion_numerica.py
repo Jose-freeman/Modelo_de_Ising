@@ -68,7 +68,7 @@ def main():
     print(psi)
     print(np.linalg.norm(psi))
 
-
+    psi = np.zeros(2**N, dtype=complex)
     g = 0.5
     H = calculo_Hamiltoniano(N,J,g)
 
@@ -79,6 +79,7 @@ def main():
     print(psi, )
     print(np.linalg.norm(psi))
 
+    psi = np.zeros(2**N, dtype=complex)
     g = 1.5
     H = calculo_Hamiltoniano(N,J,g)
 

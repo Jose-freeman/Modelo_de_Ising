@@ -102,6 +102,9 @@ int main() {
     imprimir_psi(psi);
     std::cout << normaVec(psi) << std::endl << std::endl;
 
+    size_t dim = 1ULL << N;
+    std::vector<complex> psi(dim, complex(0.0, 0.0));
+    psi[posicion_1_en_psi] = complex(1.0, 0.0);
     g = 0.5;
     H = calculo_Hamiltoniano(N, J, g);
     for (int i = 0; i < time; ++i) {
@@ -110,7 +113,10 @@ int main() {
     std::cout << "psi y norma con g = 0.5" << std::endl;
     imprimir_psi(psi);
     std::cout << normaVec(psi) << std::endl << std::endl;
-
+    
+    size_t dim = 1ULL << N;
+    std::vector<complex> psi(dim, complex(0.0, 0.0));
+    psi[posicion_1_en_psi] = complex(1.0, 0.0);
     g = 1.5;
     H = calculo_Hamiltoniano(N, J, g);
     for (int i = 0; i < time; ++i) {
