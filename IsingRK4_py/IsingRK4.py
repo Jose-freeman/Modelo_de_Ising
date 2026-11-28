@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import numpy as np
 import numpy.typing as npt
+import matplotlib.pyplot as plt
 
 def RK4(H: npt.NDArray[np.float128], psi: npt.NDArray[np.complex128], h: float) -> npt.NDArray[np.complex128]:
     """
@@ -97,47 +98,53 @@ def calculo_Hamiltoniano(N: int, J: float, g: float) -> npt.NDArray[np.float128]
     Hamilton -= J * Hamilton_z + g * Hamilton_x
     return Hamilton
 
+def IsingGraphRK4(N: int, J: float, g: float, psi_0: npt.NDArray[np.complex128],
+                  h: float=0.1, tFinal: float=10.0) -> None:
+    """
+    Utiliza las herramientas RK4 y calculo_Hamiltoniano para solucionar el estado en instancias futuras y grafica las probabilidades en un mapa de calor.
+    El eje horizontal es el tiempo, el eje vertical representa las configuraciones de spin y el color representa la probabilidad.
 
-def main():
-    J = 1.0
-    g = 1.0
-    N = 5
-    time = 100
-    tamaño_paso = 0.1
-    posicion_1_en_psi = 0
+    Parameters
+    ----------
+    N : int
+        Cantidad de spines del sistema.
+    J : float
+        Escala energética que determina la interacción ferromagnética.
+    g : float
+        Parámetro energético del campo transversal.
+    psi_0 : np.ndarray
+        Configuración de probailidad inicial.
+    h : float
+        Tamaño de cada paso temporal, por defecto es 0.1.
+    tFinal : float
+        Tiempo final de la dinámica.
+    """
+    # Calculo del hamiltoniano
+    hamilton = calculo_Hamiltoniano(N, J, g)
 
-    psi = np.zeros(2**N, dtype=complex)
-    psi[posicion_1_en_psi] = 1
+    # Número de Iteraciones
+    nPasos = round(tFinal / h) + 1
 
-    Hamilton = calculo_Hamiltoniano(N,J,g)
+    # Arrays de tiempo y probabilidades
+    tVals = h * np.arange(nPasos)
+    probs = np.zeros((nPasos, psi_0.size))  # Aquí se guardan los vectores de estado
 
-    for i in range(time):
-        psi = RK4(Hamilton, psi, tamaño_paso)
+    # Las configuraciones se representan por su índice en psi
+    configs = np.arange(psi_0.size)
 
-    print("psi y norma con g = 1.0")
-    print(psi)
-    print(np.linalg.norm(psi))
+    psi = psi_0.astype(np.complex128)   # copia, no modifica el original
+    probs[0] = np.abs(psi) ** 2
 
-    psi = np.zeros(2**N, dtype=complex)
-    g = 0.5
-    Hamilton = calculo_Hamiltoniano(N,J,g)
+    # Aplicación de RK4
+    for i in range(1, nPasos):
+          psi = RK4(hamilton, psi, h)
+          probs[i] = np.abs(psi) ** 2
 
-    for i in range(time):
-        psi = RK4(Hamilton, psi, tamaño_paso)
-
-    print("psi y norma con g = 0.5")
-    print(psi, )
-    print(np.linalg.norm(psi))
-
-    psi = np.zeros(2**N, dtype=complex)
-    g = 1.5
-    H = calculo_Hamiltoniano(N,J,g)
-
-    for i in range(time):
-        psi = RK4(H, psi, tamaño_paso)
-
-    print("psi y norma con g = 1.5")
-    print(psi)
-    print(np.linalg.norm(psi))
-
-# main()
+    # Mapa de calor: filas = configuraciones, columnas = tiempo
+    fig, ax = plt.subplots(figsize=(8, 5))
+    mesh = ax.pcolormesh(tVals, configs, probs.T, shading="nearest",
+                         cmap="inferno", vmin=0, vmax=1)
+    ax.set_xlabel("Tiempo")
+    ax.set_ylabel("Configuración (índice)")
+    fig.colorbar(mesh, ax=ax, label="Probabilidad")
+    plt.show()
