@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Tutoriales - Herramientas para Modelo de Ising Cuántico</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../assets/_mkdocstrings.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Tutoriales";
+        var mkdocs_page_input_path = "tutorials.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Herramientas para Modelo de Ising Cuántico
+        </a>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Inicio</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Tutoriales</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#construccion-del-hamiltoniano-directamente">Construcción del Hamiltoniano directamente</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#implementacion-de-rk4">Implementación de RK4</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#visualizacion-de-resultados-para-rk4">Visualización de Resultados para RK4</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../how-to/">Guías How-To</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../reference/">Referencia</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../explanation/">Explicación</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Herramientas para Modelo de Ising Cuántico</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Tutoriales</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="modulo-de-rk4-recomendable-para-visualizar-la-dinamica">Módulo de RK4 (Recomendable para visualizar la dinámica)</h1>
+<h2 id="construccion-del-hamiltoniano-directamente">Construcción del Hamiltoniano directamente</h2>
+<p>El módulo <code>IsingRK4</code> contiene la función <code>calculo_Hamiltoniano()</code>, toma
+como parámetros: la cantidad de espines <span class="arithmatex">\(N\)</span>, la escala energética de interacción
+ferromagnética <span class="arithmatex">\(J\)</span> y el parámetro energético de campo transversal <span class="arithmatex">\(g\)</span>.</p>
+<p>El valor de retorno de la función es una matriz de dimensión <span class="arithmatex">\(2^N\)</span> que
+corresponde al hamitloniano.</p>
+<p><code>&gt;&gt;&gt; calculo_Hamiltoniano(2, 1.5, 1)</code></p>
+<p><code>[[-1.5 -1.  -1.   0. ]
+ [-1.   1.5  0.  -1. ]
+ [-1.   0.   1.5 -1. ]
+ [ 0.  -1.  -1.  -1.5]]</code></p>
+<h2 id="implementacion-de-rk4">Implementación de RK4</h2>
+<p>Evidentemente, <code>IsingRK4</code> contiene una función que implementa RK4 para
+calcular el estado del sistema en un instante futuro. La función se llama <code>RK4()</code>,
+toma como primer parámetro el hamiltoniano del sistema, el estado actual <span class="arithmatex">\(|\psi\rangle\)</span> y un paso temporal <span class="arithmatex">\(h\)</span>.
+El valor de retorno de la función es un <em>ndarray</em> que corresponde al vector de
+estado en un cierto instante del futuro. Valores de <span class="arithmatex">\(h\)</span> pequeños garantizan
+mejores resultados pero el costo en velocidad será alto.</p>
+<h2 id="visualizacion-de-resultados-para-rk4">Visualización de Resultados para RK4</h2>
+<p>El módulo <code>IsingRK4</code> contiene la función <code>IsingGraphRK4()</code>. Esta función
+utiliza directamente las funciones <code>calculo_Hamiltoniano()</code> y <code>RK4()</code>. Dicha
+función recibe como parámetros: la cantidad de espines <span class="arithmatex">\(N\)</span>, la escala energética de interacción
+ferromagnética <span class="arithmatex">\(J\)</span>, el parámetro energético de campo transversal <span class="arithmatex">\(g\)</span>, un estado
+inicial <span class="arithmatex">\(|\psi\rangle(0)\)</span>, el paso temporal de la función <span class="arithmatex">\(h\)</span> (por defecto este
+es 0.1) y el tiempo final (por defecto es 10).</p>
+<p>La función utiliza la librería <code>matplotlib.pyplot</code> para elaborar una gráfica de
+tipo <em>mapa de calor</em>. El eje horizontal de la gráfica representa el tiempo, el
+eje vertical representa los posibles estados del sistema (cada uno de estos
+estados está representado por el índice del vector de estado) y el color de la
+gráfica representa la probabilidad del estado: el mínimo es 0 y el máximo es 1.</p>
+<h1 id="modulo-para-exponencial-recomendable-para-calcular-el-estado-en-algun-tiempo-arbitrario">Módulo para exponencial (Recomendable para calcular el estado en algún tiempo arbitrario)</h1>
+<p>Este módulo no calcula el hamiltoniano directamente.</p>
+<h2 id="calculo-de-hathpsirangle">Cálculo de <span class="arithmatex">\(\hat{H}|\psi\rangle\)</span></h2>
+<p>El módulo <code>Ising.EXP</code> tiene la función <code>aplicar_HIsing()</code>, esta función se encarga de calcular <span class="arithmatex">\(\hat{H}|\psi\rangle\)</span> utilizando como parámetros un cierto vector de estado <span class="arithmatex">\(|\psi\rangle\)</span>, la dimensión de dicho vector de estado <span class="arithmatex">\(n\)</span> y los parámetros <span class="arithmatex">\(J\)</span> y <span class="arithmatex">\(g\)</span>. Esta función no construye el hamiltoniano directamente, por lo que constituye una ventaja a nivel computacional. Esta función utiliza las otras dos funciones <code>pauli_x</code> y <code>pauli_z</code>.</p>
+<h2 id="calculo-de-la-exponencial">Cálculo de la exponencial</h2>
+<p>Calcula <span class="arithmatex">\(|\psi(t)\rangle\)</span> para un cierto tiempo de interés <span class="arithmatex">\(t\)</span> con la función <code>exp()</code>. Para ello utiliza una serie de Chebyshev de <span class="arithmatex">\(m\)</span> términos. Para poder aplicar la serie de Chebyshev son necesarias las funciones <code>chebyshevState_Ising</code> y <code>coefBessel</code>. El usuario solo debe poner como parámetros la cantidad <span class="arithmatex">\(m\)</span> de propagadores de Chebyshev (una cantidad alta garantiza mejores resultados), algún estado inicial <span class="arithmatex">\(|\psi(0)\rangle\)</span> así como su dimensión <span class="arithmatex">\(N\)</span>, los parámetros <span class="arithmatex">\(J\)</span> y <span class="arithmatex">\(g\)</span> y el tiempo de interés <span class="arithmatex">\(t\)</span>.</p>
+<p><code>&gt;&gt;&gt; psi_0 = np.zeros(2**2, dtype=np.complex128)
+     psi_0[2] = 1.0
+     print(exp(100, psi_0, 2, 1, -2, 3))</code></p>
+<p><code>[-6.03438058e-17-0.33599381j -1.50107563e-01-0.30770465j
+  8.10062723e-01-0.02828915j -6.03438058e-17-0.33599381j]</code></p>
+<h2 id="visualizacion-de-la-dinamica-para-el-desarrollo-de-la-exponencial">Visualización de la dinámica para el desarrollo de la exponencial.</h2>
+<p>La implementación de la función <code>isingGraphEXP()</code> es similar al de <code>IsingGraphRK4()</code>, el usuario debe introducir como parámetros: la cantidad <span class="arithmatex">\(m\)</span> de propagadores de Chebyshev que aparecen en el desarrollo de la exponencial, algún estado inicial, la cantidad de espínes del estado y los parámetros energéticos. El espaciamiento temporal <span class="arithmatex">\(h\)</span> es por defecto 0.1, pero puede modificarse. Asímismo, el tiempo final es por defecto 10.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href=".." class="btn btn-neutral float-left" title="Inicio"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../how-to/" class="btn btn-neutral float-right" title="Guías How-To">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href=".." style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../how-to/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mathjax.js"></script>
+      <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

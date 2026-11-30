@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Referencia - Herramientas para Modelo de Ising Cuántico</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../assets/_mkdocstrings.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Referencia";
+        var mkdocs_page_input_path = "reference.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Herramientas para Modelo de Ising Cuántico
+        </a>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Inicio</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tutorials/">Tutoriales</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../how-to/">Guías How-To</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Referencia</a>
+    <ul class="current">
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../explanation/">Explicación</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Herramientas para Modelo de Ising Cuántico</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Referencia</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <div class="doc doc-object doc-module">
+
+
+
+<a id="IsingPy.IsingRK4"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="IsingPy.IsingRK4.IsingGraphRK4" class="doc doc-heading">
+            <code class="highlight language-python">IsingGraphRK4(N, J, g, psi_0, h=0.1, tFinal=10.0)</code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Utiliza las herramientas RK4 y calculo_Hamiltoniano para solucionar el estado en instancias futuras y grafica las probabilidades en un mapa de calor.
+El eje horizontal es el tiempo, el eje vertical representa las configuraciones de spin y el color representa la probabilidad.</p>
+<h4 id="IsingPy.IsingRK4.IsingGraphRK4--parameters">Parameters</h4>
+<p>N : int
+    Cantidad de spines del sistema.
+J : float
+    Escala energética que determina la interacción ferromagnética.
+g : float
+    Parámetro energético del campo transversal.
+psi_0 : np.ndarray
+    Configuración de probailidad inicial.
+h : float
+    Tamaño de cada paso temporal, por defecto es 0.1.
+tFinal : float
+    Tiempo final de la dinámica.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>IsingPy/IsingRK4.py</code></summary>
+              <pre class="highlight"><code class="language-python">def IsingGraphRK4(N: int, J: float, g: float, psi_0: npt.NDArray[np.complex128],
+                  h: float=0.1, tFinal: float=10.0) -&gt; None:
+    """
+    Utiliza las herramientas RK4 y calculo_Hamiltoniano para solucionar el estado en instancias futuras y grafica las probabilidades en un mapa de calor.
+    El eje horizontal es el tiempo, el eje vertical representa las configuraciones de spin y el color representa la probabilidad.
+
+    Parameters
+    ----------
+    N : int
+        Cantidad de spines del sistema.
+    J : float
+        Escala energética que determina la interacción ferromagnética.
+    g : float
+        Parámetro energético del campo transversal.
+    psi_0 : np.ndarray
+        Configuración de probailidad inicial.
+    h : float
+        Tamaño de cada paso temporal, por defecto es 0.1.
+    tFinal : float
+        Tiempo final de la dinámica.
+    """
+    # Calculo del hamiltoniano
+    hamilton = calculo_Hamiltoniano(N, J, g)
+
+    # Número de Iteraciones
+    nPasos = round(tFinal / h) + 1
+
+    # Arrays de tiempo y probabilidades
+    tVals = h * np.arange(nPasos)
+    probs = np.zeros((nPasos, psi_0.size))  # Aquí se guardan los vectores de estado
+
+    # Las configuraciones se representan por su índice en psi
+    configs = np.arange(psi_0.size)
+
+    psi = psi_0.astype(np.complex128)   # copia, no modifica el original
+    probs[0] = np.abs(psi) ** 2
+
+    # Aplicación de RK4
+    for i in range(1, nPasos):
+          psi = RK4(hamilton, psi, h)
+          probs[i] = np.abs(psi) ** 2
+
+    # Mapa de calor: filas = configuraciones, columnas = tiempo
+    fig, ax = plt.subplots(figsize=(8, 5))
+    mesh = ax.pcolormesh(tVals, configs, probs.T, shading="nearest",
+                         cmap="inferno", vmin=0, vmax=1)
+    ax.set_xlabel("Tiempo")
+    ax.set_ylabel("Configuración (índice)")
+    fig.colorbar(mesh, ax=ax, label="Probabilidad")
+    plt.show()</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="IsingPy.IsingRK4.RK4" class="doc doc-heading">
+            <code class="highlight language-python">RK4(H, psi, h)</code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Implementa el método clásico de Runge-Kutta de cuarto orden (RK4)
+para resolver la ecuación de Schrödinger.</p>
+<h4 id="IsingPy.IsingRK4.RK4--parameters">Parameters</h4>
+<p>H : np.ndarray
+    Matriz hamiltoniana del sistema.
+psi : np.ndarray
+    Vector de estado del sistema en el instante actual.
+h : float
+    Paso temporal.</p>
+<h4 id="IsingPy.IsingRK4.RK4--returns">Returns</h4>
+<p>np.ndarray
+    Vector de estado psi en el siguiente instante de tiempo.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>IsingPy/IsingRK4.py</code></summary>
+              <pre class="highlight"><code class="language-python">def RK4(H: npt.NDArray[np.float128], psi: npt.NDArray[np.complex128], h: float) -&gt; npt.NDArray[np.complex128]:
+    """
+    Implementa el método clásico de Runge-Kutta de cuarto orden (RK4)
+    para resolver la ecuación de Schrödinger.
+
+    Parameters
+    ----------
+    H : np.ndarray
+        Matriz hamiltoniana del sistema.
+    psi : np.ndarray
+        Vector de estado del sistema en el instante actual.
+    h : float
+        Paso temporal.
+
+    Returns
+    -------
+    np.ndarray
+        Vector de estado psi en el siguiente instante de tiempo.
+    """
+    # Estas son las constantes propias del método
+    k1 = -1j * h * (H @ psi)
+    k2 = -1j * h * (H @ (psi + k1 / 2))
+    k3 = -1j * h * (H @ (psi + k2 / 2))
+    k4 = -1j * h * (H @ (psi + k3))
+
+    # Estado psi en el siguiente instante de tiempo
+    return psi + (k1 + 2*k2 + 2*k3 + k4) / 6</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="IsingPy.IsingRK4.calculo_Hamiltoniano" class="doc doc-heading">
+            <code class="highlight language-python">calculo_Hamiltoniano(N, J, g)</code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Calcula el hamiltoniano del sistema donde N representa la cantidad de spines. J y g son constantes. Esta matriz es de tamaño 2^N por 2^N.</p>
+<h4 id="IsingPy.IsingRK4.calculo_Hamiltoniano--parameters">Parameters</h4>
+<p>N : int
+    Cantidad de spines del sistema. 
+J : float
+    Escala energética que determina la interacción ferromagnética.
+g : float
+    Parámetro energético del campo transversal.</p>
+<h4 id="IsingPy.IsingRK4.calculo_Hamiltoniano--returns">Returns</h4>
+<p>np.ndarray
+    Matriz hamiltoniana del sistema.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>IsingPy/IsingRK4.py</code></summary>
+              <pre class="highlight"><code class="language-python">def calculo_Hamiltoniano(N: int, J: float, g: float) -&gt; npt.NDArray[np.float128]:
+    """
+    Calcula el hamiltoniano del sistema donde N representa la cantidad de spines. J y g son constantes. Esta matriz es de tamaño 2^N por 2^N.
+
+    Parameters
+    ----------
+    N : int
+        Cantidad de spines del sistema. 
+    J : float
+        Escala energética que determina la interacción ferromagnética.
+    g : float
+        Parámetro energético del campo transversal.
+
+    Returns
+    -------
+    np.ndarray
+        Matriz hamiltoniana del sistema.
+    """ 
+    # Matriz identidad 
+    I = np.array([[1, 0], [0, 1]])
+    # Matrices de Pauli, necesarias para el calculo
+    sigmaX = np.array([[0, 1],[1, 0]])
+    sigmaZ = np.array([[1, 0], [0, -1]])
+
+    # Parte del hamiltoniano que involucra la matriz sigmaZ
+    Hamilton_z = np.zeros((2**N, 2**N), dtype=np.float128)
+
+    # Sumatoria
+    for i in range(N-1):
+        # Productoria de Kronecker
+        for j in range(N):
+
+            if i == 0 and j == 0:
+                matriz_z = sigmaZ
+            if i != 0 and j == 0:
+                matriz_z = I
+
+            if (j == i or j == i + 1) and j != 0:
+                matriz_z = np.kron(matriz_z, sigmaZ)
+            if (j != i and j != i + 1) and j != 0:
+                matriz_z = np.kron(matriz_z, I)
+
+        Hamilton_z += matriz_z
+
+    # Parte del hamiltoniano que involucra sigmaX
+    Hamilton_x = np.zeros((2**N, 2**N), dtype=np.float128)
+
+    # Sumatoria
+    for i in range(N):
+        # Productoria de Kronecker
+        for j in range(N):
+
+            if i == 0 and j == 0:
+                matriz_x = sigmaX
+            if i != 0 and j == 0:
+                matriz_x = I
+
+            if j == i and j != 0:
+                matriz_x = np.kron(matriz_x, sigmaX)
+            if j != i and j != 0:
+                matriz_x = np.kron(matriz_x, I)
+
+        Hamilton_x += matriz_x
+    Hamilton = np.zeros((2**N, 2**N), dtype=np.float128)
+    Hamilton -= J * Hamilton_z + g * Hamilton_x
+    return Hamilton</code></pre>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="IsingPy.IsingEXP"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="IsingPy.IsingEXP.aplicar_HIsing" class="doc doc-heading">
+            <code class="highlight language-python">aplicar_HIsing(psi, n, j, g)</code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Calcula Hψ sin necesidad de construir la matriz 2^N por 2^N</p>
+<p>El término de la interacción es diagonal y el término del campo es la suma
+de las amplitudes de las configuraciones con un espín invertido.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>psi</code></b>
+                  (<code>ndarray</code>)
+              –
+              <div class="doc-md-description">
+                <p>Vector de estado de longitud 2ⁿ.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>n</code></b>
+                  (<code><span title="int">int</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>Número de espines.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>j</code></b>
+                  (<code><span title="float">float</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>Constante de acoplamiento de Ising.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>g</code></b>
+                  (<code><span title="float">float</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>Intensidad del campo transversal.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+<b><code>ndarray</code></b>(                  <code><span title="numpy.typing.NDArray">NDArray</span>[<span title="numpy.complex128">complex128</span>]</code>
+)              –
+              <div class="doc-md-description">
+                <p>Vector Hψ de longitud 2^N (no modifica psi).</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>IsingPy/IsingEXP.py</code></summary>
+              <pre class="highlight"><code class="language-python">def aplicar_HIsing(psi: npt.NDArray[np.complex128], n: int, j: float, g: float) -&gt; npt.NDArray[np.complex128]: 
+    """
+    Calcula Hψ sin necesidad de construir la matriz 2^N por 2^N
+
+    El término de la interacción es diagonal y el término del campo es la suma
+    de las amplitudes de las configuraciones con un espín invertido.
+
+    Args:
+        psi (ndarray): Vector de estado de longitud 2ⁿ.
+        n (int): Número de espines.
+        j (float): Constante de acoplamiento de Ising.
+        g (float): Intensidad del campo transversal.
+
+    Returns:
+        ndarray: Vector Hψ de longitud 2^N (no modifica psi). 
+    """
+    phi = np.zeros(len(psi), dtype=np.complex128)
+    for s in range(2**n):
+        campo = 0
+        interaccion = 0
+        for i in range(n):
+            s_new = pauli_x(s, i)
+            campo += -g * psi[s_new]
+            interaccion +=  -j *  pauli_z(s, i) * pauli_z(s, (i+1) % n)
+        phi[s] = campo + psi[s] * interaccion
+    return phi</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="IsingPy.IsingEXP.chebyshevState_Ising" class="doc doc-heading">
+            <code class="highlight language-python">chebyshevState_Ising(propagadorActual, propagadorAnterior, n, j, g)</code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Siguiente vector de la recurrencia de Chebyshev.</p>
+<pre><code>Args:
+    propagadorActual (ndarray): T_kψ₀.
+    propagadorAnterior (ndarray): T_{k-1}ψ₀.
+    n (int): Número de espines.
+    j (float): Acoplamiento de Ising, ya reescalado (ver ``exp``).
+    g (float): Campo transversal, ya reescalado (ver ``exp``).
+
+Returns:
+    ndarray: Siguiente vector de la recurrencia.
+</code></pre>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>IsingPy/IsingEXP.py</code></summary>
+              <pre class="highlight"><code class="language-python">def chebyshevState_Ising(propagadorActual: npt.NDArray[np.complex128],
+                         propagadorAnterior: npt.NDArray[np.complex128], n: int,
+                         j: float, g: float) -&gt; npt.NDArray[np.complex128]:
+    """
+    Siguiente vector de la recurrencia de Chebyshev.
+
+        Args:
+            propagadorActual (ndarray): T_kψ₀.
+            propagadorAnterior (ndarray): T_{k-1}ψ₀.
+            n (int): Número de espines.
+            j (float): Acoplamiento de Ising, ya reescalado (ver ``exp``).
+            g (float): Campo transversal, ya reescalado (ver ``exp``).
+
+        Returns:
+            ndarray: Siguiente vector de la recurrencia.
+    """
+    return 2 * aplicar_HIsing(propagadorActual, n, j, g) - propagadorAnterior</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="IsingPy.IsingEXP.coefBessel" class="doc doc-heading">
+            <code class="highlight language-python">coefBessel(k, x)</code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Coeficiente k-ésimo de la expansión de exp(-i x z) en polinomios de
+Chebyshev.</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>k</code></b>
+                  (<code><span title="int">int</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>Orden del término.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>x</code></b>
+                  (<code><span title="float">float</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>Argumento de las funciones de Bessel.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+<b><code>complex</code></b>(                  <code><span title="complex">complex</span></code>
+)              –
+              <div class="doc-md-description">
+                <p>coeficiente de Bessel.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>IsingPy/IsingEXP.py</code></summary>
+              <pre class="highlight"><code class="language-python">def coefBessel(k: int, x: float) -&gt; complex:
+    """
+    Coeficiente k-ésimo de la expansión de exp(-i x z) en polinomios de
+    Chebyshev.
+
+    Args:
+        k (int): Orden del término.
+        x (float): Argumento de las funciones de Bessel.
+
+    Returns:
+        complex: coeficiente de Bessel.
+    """
+    if k == 0:
+        return jv(0,x)
+    return 2 * (-1j)**k * jv(k,x)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="IsingPy.IsingEXP.exp" class="doc doc-heading">
+            <code class="highlight language-python">exp(m, psi0, n, j, g, t)</code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Calcula ψ(t) = exp(-i H t) ψ₀ con una serie de Chebyshev de <code>m</code> términos</p>
+
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Parameters:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+              <b><code>m</code></b>
+                  (<code><span title="int">int</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>Número de términos de la serie.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>psi0</code></b>
+                  (<code>ndarray</code>)
+              –
+              <div class="doc-md-description">
+                <p>Estado inicial de longitud 2ⁿ.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>n</code></b>
+                  (<code><span title="int">int</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>Número de espines.</p>
+              </div>
+            </li>
+            <li>
+              <b><code>j</code></b>
+                  (<code><span title="float">float</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>Acoplamiento de Ising (sin reescalar).</p>
+              </div>
+            </li>
+            <li>
+              <b><code>g</code></b>
+                  (<code><span title="float">float</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>Campo transversal (sin reescalar).</p>
+              </div>
+            </li>
+            <li>
+              <b><code>t</code></b>
+                  (<code><span title="float">float</span></code>)
+              –
+              <div class="doc-md-description">
+                <p>Tiempo de evolución.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+<b><code>ndarray</code></b>(                  <code><span title="numpy.typing.NDArray">NDArray</span>[<span title="numpy.complex128">complex128</span>]</code>
+)              –
+              <div class="doc-md-description">
+                <p>estado ψ(t) de longitud 2ⁿ.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>IsingPy/IsingEXP.py</code></summary>
+              <pre class="highlight"><code class="language-python">def exp(m: int, psi0: npt.NDArray[np.complex128], n: int, j: float, g: float, t:
+        float) -&gt; npt.NDArray[np.complex128]:
+    """
+    Calcula ψ(t) = exp(-i H t) ψ₀ con una serie de Chebyshev de ``m`` términos
+
+    Args:
+        m (int): Número de términos de la serie.
+        psi0 (ndarray): Estado inicial de longitud 2ⁿ.
+        n (int): Número de espines.
+        j (float): Acoplamiento de Ising (sin reescalar).
+        g (float): Campo transversal (sin reescalar).
+        t (float): Tiempo de evolución.
+
+    Returns:
+        ndarray: estado ψ(t) de longitud 2ⁿ.
+    """
+    norm = n * (abs(j) + abs(g))
+    propagador0 = psi0.copy()
+    jScaled = j/norm
+    gScaled = g/norm
+    propagador1 = aplicar_HIsing(psi0, n, jScaled, gScaled)    
+    psi = coefBessel(0, t * norm) * propagador0
+    psi += coefBessel(1, t* norm) * propagador1
+    for k in range(2, m):
+        propagador = chebyshevState_Ising(propagador1, propagador0, n, jScaled, gScaled)
+        psi += coefBessel(k, t * norm) * propagador
+        propagador0 = propagador1
+        propagador1 = propagador
+    return psi</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="IsingPy.IsingEXP.isingGraphEXP" class="doc doc-heading">
+            <code class="highlight language-python">isingGraphEXP(m, psi_0, n, j, g, h=0.1, tFinal=10)</code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Utiliza la función exp para solucionar el estado en instancias futuras.
+Grafica las probabilidades en un mapa de calor: el eje horizontal representa
+el tiempo, el vertical son las configraciones de spin y el color representa
+la probabilidad.</p>
+
+
+<details class="argc" open>
+  <summary>Argc</summary>
+  <p>m (int): Número de términos de la serie de Chebyshev (ver <code>exp</code>).
+psi_0 (ndarray): Estado inicial de longitud 2ⁿ (no se modifica).
+n (int): Número de espines.
+j (float): Acoplamiento de Ising.
+g (float): Campo transversal.
+h (float): Paso temporal entre instantes graficados. Por defecto es
+0.1.
+tFinal (float): Tiempo final de la evolución. Por defecto es 10.</p>
+</details>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>IsingPy/IsingEXP.py</code></summary>
+              <pre class="highlight"><code class="language-python">def isingGraphEXP(m: int, psi_0: npt.NDArray[np.complex128], n: int, j: float,
+                  g: float, h: float=0.1, tFinal: float=10) -&gt; None:
+        """
+        Utiliza la función exp para solucionar el estado en instancias futuras.
+        Grafica las probabilidades en un mapa de calor: el eje horizontal representa
+        el tiempo, el vertical son las configraciones de spin y el color representa
+        la probabilidad.
+
+        Argc:
+            m (int): Número de términos de la serie de Chebyshev (ver ``exp``).
+            psi_0 (ndarray): Estado inicial de longitud 2ⁿ (no se modifica).
+            n (int): Número de espines.
+            j (float): Acoplamiento de Ising.
+            g (float): Campo transversal.
+            h (float): Paso temporal entre instantes graficados. Por defecto es
+            0.1.
+            tFinal (float): Tiempo final de la evolución. Por defecto es 10.
+        """
+
+        # Número de Iteraciones
+        nPasos = round(tFinal / h) + 1
+
+        # Arrays de tiempo y probabilidades
+        tVals = h * np.arange(nPasos)
+        probs = np.zeros((nPasos, psi_0.size))  # Aquí se guardan los vectores de probabilidad
+
+        # Las configuraciones se representan por su índice en psi
+        configs = np.arange(psi_0.size)
+
+        psi = psi_0.astype(np.complex128)   # copia, no modifica el original
+        probs[0] = np.abs(psi) ** 2
+
+        t = 0.0
+        # Aplicación de la función exponencial
+        for i in range(1, nPasos):
+            t += h
+            psi = exp(m, psi_0, n, j, g, t)
+            probs[i] = np.abs(psi) ** 2
+
+        # Mapa de calor: filas = configuraciones, columnas = tiempo
+        fig, ax = plt.subplots(figsize=(8, 5))
+        mesh = ax.pcolormesh(tVals, configs, probs.T, shading="nearest",
+                         cmap="inferno", vmin=0, vmax=1)
+        ax.set_xlabel("Tiempo")
+        ax.set_ylabel("Configuración (índice)")
+        fig.colorbar(mesh, ax=ax, label="Probabilidad")
+        plt.show()</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="IsingPy.IsingEXP.pauli_x" class="doc doc-heading">
+            <code class="highlight language-python">pauli_x(s, i)</code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Retorna el indice de la configuración resultante al aplicar sigma^x en el
+sitio i de la configuración s.</p>
+
+
+<details class="argc" open>
+  <summary>Argc</summary>
+  <p>s (int): configuración de espines codificado como entero.
+i (int): índice del sitio (bit) en el rango [0, n).</p>
+</details>
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+<b><code>int</code></b>(                  <code><span title="int">int</span></code>
+)              –
+              <div class="doc-md-description">
+                <p>s con el bit i invertido.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>IsingPy/IsingEXP.py</code></summary>
+              <pre class="highlight"><code class="language-python">def pauli_x(s: int, i: int) -&gt; int:
+    """
+    Retorna el indice de la configuración resultante al aplicar sigma^x en el
+    sitio i de la configuración s.
+
+    Argc:
+        s (int): configuración de espines codificado como entero.
+        i (int): índice del sitio (bit) en el rango [0, n).
+
+    Returns:
+        int: s con el bit i invertido.
+    """
+    return s ^ (1 &lt;&lt; i)  </code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="IsingPy.IsingEXP.pauli_z" class="doc doc-heading">
+            <code class="highlight language-python">pauli_z(s, i)</code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Retorna el valor propio de sigma^z en el sitio i para la configuración s,
+que se codifica como un entero cuyos bits son los espines</p>
+
+
+<details class="argc" open>
+  <summary>Argc</summary>
+  <p>s (int): configuración de espines codificado como entero.
+i (int): índice del sitio (bit) en el rango [0, n).</p>
+</details>
+
+<table class="field-list">
+  <colgroup>
+    <col class="field-name" />
+    <col class="field-body" />
+  </colgroup>
+  <tbody valign="top">
+    <tr class="field">
+      <th class="field-name">Returns:</th>
+      <td class="field-body">
+        <ul class="first simple">
+            <li>
+<b><code>int</code></b>(                  <code><span title="int">int</span></code>
+)              –
+              <div class="doc-md-description">
+                <p>+1 si el bit i de s es 0, -1 si es 1.</p>
+              </div>
+            </li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>IsingPy/IsingEXP.py</code></summary>
+              <pre class="highlight"><code class="language-python">def pauli_z(s: int, i: int) -&gt; int:
+    """
+    Retorna el valor propio de sigma^z en el sitio i para la configuración s,
+    que se codifica como un entero cuyos bits son los espines
+
+    Argc:
+        s (int): configuración de espines codificado como entero.
+        i (int): índice del sitio (bit) en el rango [0, n).
+
+    Returns:
+        int: +1 si el bit i de s es 0, -1 si es 1.
+    """
+    return 1 - 2 * ((s &gt;&gt; i) &amp; 1)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../how-to/" class="btn btn-neutral float-left" title="Guías How-To"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../explanation/" class="btn btn-neutral float-right" title="Explicación">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../how-to/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../explanation/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mathjax.js"></script>
+      <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
