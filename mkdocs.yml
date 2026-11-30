@@ -1,0 +1,22 @@
+site_name: Herramientas para Modelo de Ising Cuántico
+
+theme:
+  name: "readthedocs"
+
+markdown_extensions:
+  - pymdownx.arithmatex:
+      generic: true
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+
+plugins:
+  - mkdocstrings
+
+nav:
+  - Inicio: index.md
+  - Tutoriales: tutorials.md
+  - Guías How-To: how-to.md
+  - Referencia: reference.md
+  - Explicación: explanation.md

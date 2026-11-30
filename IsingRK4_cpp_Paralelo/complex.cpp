@@ -12,20 +12,6 @@ complex::complex(double a, double b) {
     imag = b;
 }
 
-complex::complex(const complex &obj) {
-    real = obj.real;
-    imag = obj.imag;
-}
-
-complex &complex::operator=(const complex &obj) {
-    real = obj.real;
-    imag = obj.imag;
-    return *this;
-}
-
-complex::~complex() {
-}
-
 double complex::getReal() const {
     return real;
 }

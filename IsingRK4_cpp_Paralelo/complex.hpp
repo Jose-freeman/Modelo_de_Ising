@@ -11,9 +11,9 @@ class complex {
  public:
     complex();
     complex(double a, double b);
-    complex(const complex &obj);
-    complex &operator=(const complex &obj);
-    ~complex();
+    complex(const complex &obj) = default;
+    complex &operator=(const complex &obj) = default;
+    ~complex() = default;
 
     double getReal() const;
     double getImag() const;

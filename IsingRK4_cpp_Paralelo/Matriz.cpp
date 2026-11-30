@@ -1,5 +1,6 @@
 #include "Matriz.hpp"
 #include <cmath>
+#include <omp.h>
 
 Matriz::Matriz() {
     filas = 0;
@@ -42,6 +43,7 @@ size_t Matriz::getCols() const { return cols; }
 
 Matriz Matriz::operator+(const Matriz &obj) const {
     Matriz res(filas, cols);
+    #pragma omp parallel for
     for (size_t i = 0; i < datos.size(); ++i) {
         res.datos[i] = datos[i] + obj.datos[i];
     }
@@ -50,6 +52,7 @@ Matriz Matriz::operator+(const Matriz &obj) const {
 
 Matriz Matriz::operator-(const Matriz &obj) const {
     Matriz res(filas, cols);
+    #pragma omp parallel for
     for (size_t i = 0; i < datos.size(); ++i) {
         res.datos[i] = datos[i] - obj.datos[i];
     }
@@ -58,6 +61,7 @@ Matriz Matriz::operator-(const Matriz &obj) const {
 
 Matriz Matriz::operator*(const complex &escalar) const {
     Matriz res(filas, cols);
+    #pragma omp parallel for
     for (size_t i = 0; i < datos.size(); ++i) {
         res.datos[i] = datos[i] * escalar;
     }
@@ -66,6 +70,7 @@ Matriz Matriz::operator*(const complex &escalar) const {
 
 Matriz Matriz::operator*(double escalar) const {
     Matriz res(filas, cols);
+    #pragma omp parallel for
     for (size_t i = 0; i < datos.size(); ++i) {
         res.datos[i] = datos[i] * escalar;
     }
@@ -74,6 +79,7 @@ Matriz Matriz::operator*(double escalar) const {
 
 std::vector<complex> Matriz::operator*(const std::vector<complex> &vec) const {
     std::vector<complex> res(filas, complex(0.0, 0.0));
+    #pragma omp parallel for
     for (size_t i = 0; i < filas; ++i) {
         complex suma(0.0, 0.0);
         for (size_t j = 0; j < cols; ++j) {
@@ -87,6 +93,7 @@ std::vector<complex> Matriz::operator*(const std::vector<complex> &vec) const {
 Matriz Matriz::kron(const Matriz &obj) const {
     Matriz res(filas * obj.filas, cols * obj.cols);
     complex cero(0.0, 0.0);
+    #pragma omp parallel for collapse(2) // Queda pendiente ver si mejora tiempo de calculo o no
 
     for (size_t i = 0; i < filas; ++i) {
         for (size_t j = 0; j < cols; ++j) {

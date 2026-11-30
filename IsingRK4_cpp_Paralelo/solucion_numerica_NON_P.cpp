@@ -2,6 +2,17 @@
 #include <vector>
 #include "complex.hpp"
 #include "Matriz.hpp"
+#include <sys/time.h>
+
+double seconds() {
+    struct timeval tmp;
+    double sec;
+    gettimeofday ( &tmp, (struct timezone *)0 );
+    sec = tmp.tv_sec + ((double)tmp.tv_usec)/1000000.0;
+    
+    return sec;
+
+}
 
 std::vector<complex> RK4(const Matriz &H, const std::vector<complex> &psi, double h) {
     complex menos_i(0.0, -1.0);
@@ -85,47 +96,60 @@ void imprimir_psi(const std::vector<complex> &psi) {
 int main() {
     double J = 1.0;
     double g = 1.0;
-    int N = 5;
+    int N = 10;
     int time = 100;
-    double tamano_paso = 0.1;
+    double tamano_paso = 0.005;
     int posicion_1_en_psi = 0;
 
     size_t dim = 1ULL << N;
     std::vector<complex> psi(dim, complex(0.0, 0.0));
     psi[posicion_1_en_psi] = complex(1.0, 0.0);
+    double time_run1_1 = seconds();
 
     Matriz H = calculo_Hamiltoniano(N, J, g);
     for (int i = 0; i < time; ++i) {
         psi = RK4(H, psi, tamano_paso);
     }
+    double time_run1_2 = seconds();
+
     std::cout << "psi y norma con g = 1.0" << std::endl;
     imprimir_psi(psi);
     std::cout << normaVec(psi) << std::endl << std::endl;
+    std::cout << "Tiempo para run 1 (g = 1.0)" << time_run1_2 - time_run1_1     << std::endl;
 
-    size_t dim = 1ULL << N;
-    std::vector<complex> psi(dim, complex(0.0, 0.0));
+    psi.assign(dim, complex(0.0, 0.0));   
+
     psi[posicion_1_en_psi] = complex(1.0, 0.0);
     g = 0.5;
+    double time_run2_1 = seconds();
+
     H = calculo_Hamiltoniano(N, J, g);
     for (int i = 0; i < time; ++i) {
         psi = RK4(H, psi, tamano_paso);
     }
+    double time_run2_2 = seconds();
+
     std::cout << "psi y norma con g = 0.5" << std::endl;
     imprimir_psi(psi);
     std::cout << normaVec(psi) << std::endl << std::endl;
-    
-    size_t dim = 1ULL << N;
-    std::vector<complex> psi(dim, complex(0.0, 0.0));
+    std::cout << "Tiempo para run 2 (g = 0.5)" << time_run2_2 - time_run2_1         << std::endl;
+
+    psi.assign(dim, complex(0.0, 0.0));
+   
     psi[posicion_1_en_psi] = complex(1.0, 0.0);
     g = 1.5;
+    double time_run3_1 = seconds();
+
     H = calculo_Hamiltoniano(N, J, g);
     for (int i = 0; i < time; ++i) {
         psi = RK4(H, psi, tamano_paso);
     }
+    double time_run3_2 = seconds();
+
     std::cout << "psi y norma con g = 1.5" << std::endl;
     imprimir_psi(psi);
     std::cout << normaVec(psi) << std::endl;
-
+    std::cout << "Tiempo para run 3 (g = 1.5)" << time_run3_2 - time_run3_1             << std::endl;
     return 0;
 }
 

@@ -15,6 +15,8 @@ class Matriz {
     Matriz();
     Matriz(size_t f, size_t c);
     Matriz(const Matriz &obj);
+    Matriz(Matriz &&obj) = default;
+    Matriz &operator=(Matriz &&obj) = default;
     Matriz &operator=(const Matriz &obj);
     ~Matriz();
 
