@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Explicación - Herramientas para Modelo de Ising Cuántico</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../assets/_mkdocstrings.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Explicaci\u00f3n";
+        var mkdocs_page_input_path = "explanation.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Herramientas para Modelo de Ising Cuántico
+        </a>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Inicio</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tutorials/">Tutoriales</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../how-to/">Guías How-To</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../reference/">Referencia</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Explicación</a>
+    <ul class="current">
+    </ul>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Herramientas para Modelo de Ising Cuántico</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Explicación</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <p>Esta librería utiliza dos métodos para poder calcular y visualizar la dinámica
+del modelo de Ising cuántico.</p>
+<h1 id="ecuacion-de-schrodinger-y-el-hamiltoniano">Ecuación de Schrödinger y el Hamiltoniano</h1>
+<p>El modelo de Ising tiene la finalidad de calcular el estado de una grilla
+unidimensional de <span class="arithmatex">\(N\)</span> espines (o electrones). El estado <span class="arithmatex">\(\psi\)</span> para tiempos futuros se
+rige bajo la ecución de Schrödinger (<span class="arithmatex">\(\hbar=1\)</span>), cada componente del vector <span class="arithmatex">\(\psi\)</span> representa una amplitud de probabilidad para un determinado estado.
+$$
+\frac{\partial |\psi\rangle}{\partial t} = -i \hat{H} |\psi\rangle
+$$
+Dicha ecuación puede resolverse numéricamente utilizando el método de RK4, lo
+cual corresponde a uno de los métodos de esta librería.</p>
+<p>No obstante, la ecuación también puede resolverse por su solución formal
+$$
+|\psi\rangle = e^{-i \hat{H}(t-t_0)}|\psi(0)\rangle
+$$
+para este caso hay que evaluar la exponencial <span class="arithmatex">\(e^{-i \hat{H}(t-t_0)}\)</span>. </p>
+<p>El valor del hamiltoniano de dimensión <span class="arithmatex">\(2^N\)</span> (<span class="arithmatex">\(N\)</span> siendo la cantidad de espines), corresponde a
+$$
+\hat{H} = -J\sum_{i=1}^N \sigma_i^z \sigma_{i+1}^z - g\sum_{i=1}^N\sigma_i^x
+$$
+las matrices <span class="arithmatex">\(\sigma_i^\alpha\)</span> corresponden a una productoria tensorial que
+involucra las matrices de Pauli.</p>
+<h1 id="forma-alternativa-para-hamiltoniano">Forma alternativa para Hamiltoniano</h1>
+<p>Cada espín puede tener dos estados, up o down. Se le puede asignar de manera binaria un número a cada estado. Las matrices de Pauli en <span class="arithmatex">\(x\)</span> e <span class="arithmatex">\(y\)</span> tienen dos funciones: las de <span class="arithmatex">\(x\)</span> hacen que el espín pase de up a down o viceversa, en cambio, la de <span class="arithmatex">\(z\)</span> retorna un valor asociado a la posición de un espín. Para aplicar esto a cada espín se puede utilizar una <strong>función en lugar de una matriz</strong>. Por ejemplo, para la matriz en <span class="arithmatex">\(x\)</span> lo que pasa es que se cambia la probabilidad de un estado por la de otro. Lo que hacemos es operaciones lógicas de bits, para modificar los bits de los índices. La matriz en <span class="arithmatex">\(z\)</span> identifica si es up o down y se le asigna un signo en específico. Esta forma alternativa se utiliza en la implementación de desarrollo de exponencial.</p>
+<h1 id="implementacion-de-rk4">Implementación de RK4</h1>
+<p>La libería contiene una implementación de RK4 para resolver la ecuación de Schrödinger directamente. En esta implementación se construye un Hamiltoniano el cual se utiliza para calcular el vector de estado en instantes futuros. Es recomendable esta implementación para visualizar la dinámica del sistema.</p>
+<h1 id="implementacion-de-desarrollo-de-exponencial-propagadores-de-chebyshev">Implementación de desarrollo de exponencial (propagadores de Chebyshev)</h1>
+<p>Aquí se utiliza el método de propagación de Chebyshev en lugar de hacer un desarrollo de Taylor de la exponencial, en resumen, lo que se implementó fue
+$$
+|\psi(t)\rangle \approx \sum_{k=0}^{m-1}c_k(\alpha t) |\phi_k\rangle
+$$
+con <span class="arithmatex">\(\alpha = n(|J|+|g|)\)</span>. <span class="arithmatex">\(c_k(\alpha t)\)</span> es un coeficiente de Bessel, esto es algo que ya está implementado en <em>SciPy</em> y este módulo aprovecha dicha implementación.</p>
+<p>Los <span class="arithmatex">\(|\phi_k\rangle\)</span> se llaman propagadores de Chebyshev, estos pueden obtenerse de forma recurrente</p>
+<div class="arithmatex">\[|\phi_{k+1}\rangle = 2\hat{H}_s|\phi_k\rangle-|\phi_{k-1}\rangle\]</div>
+<p>Notar que <span class="arithmatex">\(\hat{H}_s\)</span> no es el Hamiltoniano de antes, sino una versión escalada que toma como parámetros <span class="arithmatex">\(J/\alpha\)</span> y <span class="arithmatex">\(g/\alpha\)</span> en lugar de <span class="arithmatex">\(J\)</span> y <span class="arithmatex">\(g\)</span>. Para poder aplicar la recurrencia, tenemos <span class="arithmatex">\(|\phi_0\rangle = |\psi_0\rangle\)</span> y <span class="arithmatex">\(|\phi_1\rangle = \hat{H}_s|\psi_0\rangle\)</span>.</p>
+<p>Este método tiene una ventaja frente a un desarrollo de Taylor de la exponencial, pues un desarrollo directo involucra multiplicaciones matriciales con matrices de orden <span class="arithmatex">\(2^N\)</span>, esto tiene una complejidad computacional de orden <span class="arithmatex">\(M 4^N\)</span>, donde <span class="arithmatex">\(M\)</span> es la cantidad de términos de la suma. En este caso, la complejidad baja, pues ya no se efectúan multiplicaciones entre matrices sino entre una matriz de dimensión <span class="arithmatex">\(2^N\)</span> y un vector de dimensión <span class="arithmatex">\(2^N\)</span>. Esta implementación es recomendable para calcular un estado en algún tiempo arbitrario.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../reference/" class="btn btn-neutral float-left" title="Referencia"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../reference/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mathjax.js"></script>
+      <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
